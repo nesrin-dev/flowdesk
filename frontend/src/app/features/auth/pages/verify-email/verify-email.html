@@ -1,0 +1,68 @@
+<app-auth-layout
+  panelLabel="Domain verification"
+  [showPanelDot]="false"
+  panelFooter="FlowDesk by Orion Digital Studio"
+>
+  <div class="w-full">
+    <div class="mb-5 grid size-10 place-items-center rounded-lg bg-primary-container text-on-primary-container">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round" class="size-5">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3.5 7 8.5 6 8.5-6" />
+      </svg>
+    </div>
+
+    <header class="mb-6">
+      <h1 class="font-display text-[28px] font-bold leading-tight tracking-[-0.02em] text-foreground">
+        Verify your work email
+      </h1>
+      <p class="mt-1.5 text-sm leading-6 text-muted">
+        We sent a verification link to
+        <strong class="font-semibold text-foreground">{{ email || 'your email address' }}</strong>.
+        Confirm your address to activate your FlowDesk workspace.
+      </p>
+    </header>
+
+    <div class="space-y-3">
+      <button
+        type="button"
+        (click)="onContinue()"
+        class="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+      >
+        Continue to workspace
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" class="size-4">
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        (click)="onResend()"
+        class="flex h-11 w-full items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-secondary"
+      >
+        Resend verification email
+      </button>
+    </div>
+
+    <p class="mt-6 text-[13px] text-muted">
+      Wrong email address?
+      <a routerLink="/register" class="font-medium text-primary transition-colors hover:text-primary-hover">
+        Register with a different address
+      </a>
+    </p>
+  </div>
+
+  <div panel>
+    <h2 class="font-display text-4xl font-bold leading-[1.15] tracking-[-0.03em]">
+      Verified identity<br />protects your<br />organization.
+    </h2>
+    <p class="mt-4 max-w-sm text-sm leading-6 text-panel-muted">
+      Email verification ensures only authorized team members can join your
+      company's FlowDesk workspace.
+    </p>
+  </div>
+
+  <a footerEnd routerLink="/login" class="transition-colors hover:text-foreground">Sign in</a>
+</app-auth-layout>

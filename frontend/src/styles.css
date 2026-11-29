@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
 
 @theme {
@@ -9,12 +11,7 @@
   --color-warning: #d97706;
   --color-error: #dc2626;
 
-  --color-background: #ffffff;
-  --color-foreground: #111111;
-  --color-surface: #ffffff;
-  --color-surface-secondary: #f7f8fa;
-  --color-muted: #6b7280;
-  --color-border: #e5e7eb;
+
 
   --font-display: "Red Hat Text", sans-serif;
   --font-sans: "Radio Canada Big", sans-serif;
@@ -24,6 +21,23 @@
   --radius-default: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
+}
+
+@theme inline {
+  --color-background: var(--app-background);
+  --color-foreground: var(--app-foreground);
+  --color-surface: var(--app-surface);
+  --color-surface-secondary: var(--app-surface-secondary);
+  --color-muted: var(--app-muted);
+  --color-border: var(--app-border);
+
+    --color-panel: var(--app-panel);
+  --color-panel-foreground: var(--app-panel-foreground);
+  --color-panel-muted: var(--app-panel-muted);
+  --color-panel-border: var(--app-panel-border);
+  --color-panel-dot: var(--app-panel-dot);
+  --color-primary-container: var(--app-primary-container);
+--color-on-primary-container: var(--app-on-primary-container);
 }
 
 :root {
@@ -37,6 +51,12 @@
   --app-border: #e5e7eb;
   --app-primary-container: #eef0ff;
   --app-on-primary-container: #002b76;
+
+    --app-panel: #1769ff;
+  --app-panel-foreground: #ffffff;
+  --app-panel-muted: rgba(255, 255, 255, 0.82);
+  --app-panel-border: rgba(255, 255, 255, 0.28);
+  --app-panel-dot: #ffffff;
 }
 
 .dark {
@@ -50,12 +70,18 @@
   --app-border: #27303d;
   --app-primary-container: #152645;
   --app-on-primary-container: #b3c5ff;
+
+    --app-panel: #0b0f14;
+  --app-panel-foreground: #f5f7fa;
+  --app-panel-muted: #9ca3af;
+  --app-panel-border: #27303d;
+  --app-panel-dot: #1769ff;
 }
 
 html {
   background: var(--app-background);
   color: var(--app-foreground);
-  font-family: var(--font-sans);
+  /* font-family: var(--font-sans); */
 }
 
 body {
@@ -63,7 +89,7 @@ body {
   min-height: 100vh;
   background: var(--app-background);
   color: var(--app-foreground);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
 }
 
 * {
@@ -75,6 +101,7 @@ input,
 textarea,
 select {
   font: inherit;
+  letter-spacing: inherit;
 }
 
 :focus-visible {
@@ -91,4 +118,19 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Temporary typography diagnostic */
+html,
+body,
+button,
+input,
+textarea,
+select {
+  letter-spacing: 0 !important;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
