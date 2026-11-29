@@ -1,1 +1,94 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1769ff;
+  --color-primary-hover: #0054d7;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f7f8fa;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+
+  --font-display: "Red Hat Text", sans-serif;
+  --font-sans: "Radio Canada Big", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-default: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+:root {
+  color-scheme: light;
+
+  --app-background: #ffffff;
+  --app-foreground: #111111;
+  --app-surface: #ffffff;
+  --app-surface-secondary: #f7f8fa;
+  --app-muted: #6b7280;
+  --app-border: #e5e7eb;
+  --app-primary-container: #eef0ff;
+  --app-on-primary-container: #002b76;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --app-background: #0b0f14;
+  --app-foreground: #f5f7fa;
+  --app-surface: #111820;
+  --app-surface-secondary: #161f2a;
+  --app-muted: #9ca3af;
+  --app-border: #27303d;
+  --app-primary-container: #152645;
+  --app-on-primary-container: #b3c5ff;
+}
+
+html {
+  background: var(--app-background);
+  color: var(--app-foreground);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-background);
+  color: var(--app-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+* {
+  border-color: var(--app-border);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #1769ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
