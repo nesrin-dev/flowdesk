@@ -1,0 +1,68 @@
+<main class="grid min-h-screen bg-background text-foreground lg:grid-cols-[7fr_5fr]">
+  <!-- Left: form column -->
+  <section class="flex min-h-screen flex-col bg-surface px-6 py-8 sm:px-10">
+    <div class="mx-auto flex w-full max-w-125 flex-1 flex-col">
+      <header class="flex items-center justify-between gap-4">
+        <div class="inline-flex" aria-label="FlowDesk logo">
+            @if (!isDark) {
+                <img
+                [src]="ImagePaths.logo"
+                alt="FlowDesk"
+                class="h-20 w-auto"
+                />
+            }
+        </div>
+
+        <button
+          type="button"
+          class="inline-flex size-10 items-center justify-center rounded-md border border-border bg-background text-muted transition-colors hover:text-foreground"
+          (click)="toggleTheme()"
+          [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+          [attr.aria-pressed]="isDark"
+        >
+          @if (isDark) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+            </svg>
+          }
+        </button>
+      </header>
+
+      <div class="my-auto w-full py-12">
+        <ng-content />
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted">
+        <span>Orion Digital Studio</span>
+        <ng-content select="[footerEnd]" />
+      </footer>
+    </div>
+  </section>
+
+  <!-- Right: brand panel -->
+  <aside
+    class="hidden min-h-screen flex-col justify-between border-l border-panel-border bg-panel px-11 py-8 text-panel-foreground lg:flex"
+  >
+    <p class="flex h-10 items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.02em]">
+    @if (showPanelDot) {
+        <span class="size-1.5 rounded-full bg-panel-dot" aria-hidden="true"></span>
+    }
+    {{ panelLabel }}
+    </p>
+
+    <div class="max-w-110 font-display font-normal text-panel-foreground/90  text-[15px] leading-5.5">
+      <ng-content select="[panel]" />
+    </div>
+
+    <p class="max-w-4/5 text-[13px] font-display font-medium leading-5 text-panel-muted">{{ panelFooter }}</p>
+  </aside>
+</main>
