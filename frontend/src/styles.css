@@ -1,1 +1,136 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1769ff;
+  --color-primary-hover: #0054d7;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+
+
+
+  --font-display: "Red Hat Text", sans-serif;
+  --font-sans: "Radio Canada Big", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-default: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@theme inline {
+  --color-background: var(--app-background);
+  --color-foreground: var(--app-foreground);
+  --color-surface: var(--app-surface);
+  --color-surface-secondary: var(--app-surface-secondary);
+  --color-muted: var(--app-muted);
+  --color-border: var(--app-border);
+
+    --color-panel: var(--app-panel);
+  --color-panel-foreground: var(--app-panel-foreground);
+  --color-panel-muted: var(--app-panel-muted);
+  --color-panel-border: var(--app-panel-border);
+  --color-panel-dot: var(--app-panel-dot);
+  --color-primary-container: var(--app-primary-container);
+--color-on-primary-container: var(--app-on-primary-container);
+}
+
+:root {
+  color-scheme: light;
+
+  --app-background: #ffffff;
+  --app-foreground: #111111;
+  --app-surface: #ffffff;
+  --app-surface-secondary: #f7f8fa;
+  --app-muted: #6b7280;
+  --app-border: #e5e7eb;
+  --app-primary-container: #eef0ff;
+  --app-on-primary-container: #002b76;
+
+    --app-panel: #1769ff;
+  --app-panel-foreground: #ffffff;
+  --app-panel-muted: rgba(255, 255, 255, 0.82);
+  --app-panel-border: rgba(255, 255, 255, 0.28);
+  --app-panel-dot: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --app-background: #0b0f14;
+  --app-foreground: #f5f7fa;
+  --app-surface: #111820;
+  --app-surface-secondary: #161f2a;
+  --app-muted: #9ca3af;
+  --app-border: #27303d;
+  --app-primary-container: #152645;
+  --app-on-primary-container: #b3c5ff;
+
+    --app-panel: #0b0f14;
+  --app-panel-foreground: #f5f7fa;
+  --app-panel-muted: #9ca3af;
+  --app-panel-border: #27303d;
+  --app-panel-dot: #1769ff;
+}
+
+html {
+  background: var(--app-background);
+  color: var(--app-foreground);
+  /* font-family: var(--font-sans); */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-background);
+  color: var(--app-foreground);
+  letter-spacing: normal;
+}
+
+* {
+  border-color: var(--app-border);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #1769ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Temporary typography diagnostic */
+html,
+body,
+button,
+input,
+textarea,
+select {
+  letter-spacing: 0 !important;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
