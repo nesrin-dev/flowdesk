@@ -42,3 +42,9 @@ temp/
 # Local databases and generated files
 *.sqlite
 *.sqlite3
+
+# Prisma generated client
+src/generated/
+
+# Prisma generated client
+src/generated/
